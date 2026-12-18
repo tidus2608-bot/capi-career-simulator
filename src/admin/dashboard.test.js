@@ -1,9 +1,6 @@
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { missionLabel, roleLabel, startAdminPage, topFinal } from './dashboard.js'
-
-const adminHtml = readFileSync(fileURLToPath(new URL('../../admin.html', import.meta.url)), 'utf8')
+import adminHtml from '../../admin.html?raw'
 
 function loadAdminMarkup() {
   const parsed = new DOMParser().parseFromString(adminHtml, 'text/html')
