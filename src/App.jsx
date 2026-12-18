@@ -43,8 +43,9 @@ export default function AppLayout() {
     return capiAudio.subscribe((m) => setMuted(m))
   }, [])
 
-  // Dev keyboard shortcut
+  // Dev keyboard shortcut (development builds only)
   useEffect(() => {
+    if (!import.meta.env.DEV) return undefined
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === '.') {
         e.preventDefault()
@@ -157,216 +158,218 @@ export default function AppLayout() {
 
       <HeaderControls muted={muted} toggleMute={toggleMute} />
 
-      {/* Dev tweaks panel */}
-      <div className={`glass tweaks ${tweaksOpen ? 'open' : ''}`}>
-        <h4>Tweaks · Capi-Gene</h4>
-        <div className="tweak-label">Mode (Questions / Mission)</div>
-        <div className="seg">
-          <button
-            className={tweaks.fullPlay ? 'active' : ''}
-            onClick={() => setTweaks((t) => ({ ...t, fullPlay: true }))}
-          >
-            Full (20)
-          </button>
-          <button
-            className={!tweaks.fullPlay ? 'active' : ''}
-            onClick={() => setTweaks((t) => ({ ...t, fullPlay: false }))}
-          >
-            Quick (5)
-          </button>
+      {/* Dev tweaks panel: development builds only, so it never ships to production */}
+      {import.meta.env.DEV && (
+        <div className={`glass tweaks ${tweaksOpen ? 'open' : ''}`}>
+          <h4>Tweaks · Capi-Gene</h4>
+          <div className="tweak-label">Mode (Questions / Mission)</div>
+          <div className="seg">
+            <button
+              className={tweaks.fullPlay ? 'active' : ''}
+              onClick={() => setTweaks((t) => ({ ...t, fullPlay: true }))}
+            >
+              Full (20)
+            </button>
+            <button
+              className={!tweaks.fullPlay ? 'active' : ''}
+              onClick={() => setTweaks((t) => ({ ...t, fullPlay: false }))}
+            >
+              Quick (5)
+            </button>
+          </div>
+          <div className="tweak-label">Skip Phase</div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: '8px 10px', fontSize: 12 }}
+              onClick={() => {
+                setPhase1Answers({
+                  selfPerception: {
+                    Q1: 4,
+                    Q2: 4,
+                    Q3: 4,
+                    Q10: 3,
+                    Q11: 3,
+                    Q12: 3,
+                    Q19: 2,
+                    Q20: 2,
+                    Q21: 2,
+                    Q28: 3,
+                    Q29: 3,
+                    Q30: 3,
+                    Q37: 2,
+                    Q38: 2,
+                    Q39: 2,
+                  },
+                })
+                setPhase1TopRole('builder')
+                navigate('/theme')
+              }}
+            >
+              → Theme
+            </button>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: '8px 10px', fontSize: 12 }}
+              onClick={() => {
+                const ph1 = {
+                  selfPerception: {
+                    Q1: 4,
+                    Q2: 4,
+                    Q3: 4,
+                    Q10: 3,
+                    Q11: 3,
+                    Q12: 3,
+                    Q19: 2,
+                    Q20: 2,
+                    Q21: 2,
+                    Q28: 3,
+                    Q29: 3,
+                    Q30: 3,
+                    Q37: 2,
+                    Q38: 2,
+                    Q39: 2,
+                  },
+                }
+                const ph2 = {
+                  1: 'B',
+                  2: 'B',
+                  3: 'B',
+                  4: 'A',
+                  5: 'A',
+                  6: 'B',
+                  7: 'C',
+                  8: 'A',
+                  9: 'B',
+                  10: 'C',
+                  11: 'A',
+                  12: 'B',
+                  13: 'C',
+                  14: 'A',
+                  15: 'B',
+                  16: 'C',
+                  17: 'A',
+                  18: 'B',
+                  19: 'C',
+                  20: 'A',
+                }
+                setPhase1Answers(ph1)
+                setPhase2Answers(ph2)
+                setSelectedMission(1)
+                setSelectedTheme('ark-capi')
+                setPhase1TopRole('builder')
+                navigate('/reflect')
+              }}
+            >
+              → Reflect
+            </button>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: '8px 10px', fontSize: 12 }}
+              onClick={() => {
+                const ph1 = {
+                  selfPerception: {
+                    Q1: 4,
+                    Q2: 4,
+                    Q3: 4,
+                    Q10: 3,
+                    Q11: 3,
+                    Q12: 3,
+                    Q19: 2,
+                    Q20: 2,
+                    Q21: 2,
+                    Q28: 3,
+                    Q29: 3,
+                    Q30: 3,
+                    Q37: 2,
+                    Q38: 2,
+                    Q39: 2,
+                  },
+                }
+                const ph2 = {
+                  1: 'B',
+                  2: 'B',
+                  3: 'B',
+                  4: 'A',
+                  5: 'A',
+                  6: 'B',
+                  7: 'C',
+                  8: 'A',
+                  9: 'B',
+                  10: 'C',
+                  11: 'A',
+                  12: 'B',
+                  13: 'C',
+                  14: 'A',
+                  15: 'B',
+                  16: 'C',
+                  17: 'A',
+                  18: 'B',
+                  19: 'C',
+                  20: 'A',
+                }
+                const ph3 = { explorer: 3, builder: 5, operator: 2, connector: 3, communicator: 2 }
+                const r = calculateScore(1, ph1, ph2, ph3)
+                const c = buildCertificateCopy(r)
+                setPhase1Answers(ph1)
+                setPhase2Answers(ph2)
+                setPhase3Answers(ph3)
+                setSelectedMission(1)
+                setSelectedTheme('ark-capi')
+                setScoringResult(r)
+                setCertCopy(c)
+
+                const row = {
+                  theme: 'ark-capi',
+                  mission_id: 1,
+                  started_at: new Date().toISOString(),
+                  completed_at: new Date().toISOString(),
+                  phase1_answers: ph1,
+                  phase2_answers: ph2,
+                  phase3_answers: ph3,
+                  scores: {
+                    phase1: r.phase1,
+                    phase2: r.phase2,
+                    phase3: r.phase3,
+                    final: r.final,
+                    reality_gap: r.realityGap,
+                    learning_gap: r.learningGap,
+                  },
+                  primary_role: r.primaryRole,
+                  secondary_role: r.secondaryRole,
+                  profile_type: r.profileType,
+                }
+
+                if (user) {
+                  saveRun(row)
+                } else {
+                  setPendingRunRow(row)
+                }
+
+                navigate('/certificate')
+              }}
+            >
+              → Cert
+            </button>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: '8px 10px', fontSize: 12 }}
+              onClick={() => {
+                navigate('/history')
+              }}
+            >
+              → History
+            </button>
+            <button
+              className="btn btn-ghost"
+              style={{ padding: '8px 10px', fontSize: 12 }}
+              onClick={handleRestart}
+            >
+              Restart
+            </button>
+          </div>
         </div>
-        <div className="tweak-label">Skip Phase</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <button
-            className="btn btn-ghost"
-            style={{ padding: '8px 10px', fontSize: 12 }}
-            onClick={() => {
-              setPhase1Answers({
-                selfPerception: {
-                  Q1: 4,
-                  Q2: 4,
-                  Q3: 4,
-                  Q10: 3,
-                  Q11: 3,
-                  Q12: 3,
-                  Q19: 2,
-                  Q20: 2,
-                  Q21: 2,
-                  Q28: 3,
-                  Q29: 3,
-                  Q30: 3,
-                  Q37: 2,
-                  Q38: 2,
-                  Q39: 2,
-                },
-              })
-              setPhase1TopRole('builder')
-              navigate('/theme')
-            }}
-          >
-            → Theme
-          </button>
-          <button
-            className="btn btn-ghost"
-            style={{ padding: '8px 10px', fontSize: 12 }}
-            onClick={() => {
-              const ph1 = {
-                selfPerception: {
-                  Q1: 4,
-                  Q2: 4,
-                  Q3: 4,
-                  Q10: 3,
-                  Q11: 3,
-                  Q12: 3,
-                  Q19: 2,
-                  Q20: 2,
-                  Q21: 2,
-                  Q28: 3,
-                  Q29: 3,
-                  Q30: 3,
-                  Q37: 2,
-                  Q38: 2,
-                  Q39: 2,
-                },
-              }
-              const ph2 = {
-                1: 'B',
-                2: 'B',
-                3: 'B',
-                4: 'A',
-                5: 'A',
-                6: 'B',
-                7: 'C',
-                8: 'A',
-                9: 'B',
-                10: 'C',
-                11: 'A',
-                12: 'B',
-                13: 'C',
-                14: 'A',
-                15: 'B',
-                16: 'C',
-                17: 'A',
-                18: 'B',
-                19: 'C',
-                20: 'A',
-              }
-              setPhase1Answers(ph1)
-              setPhase2Answers(ph2)
-              setSelectedMission(1)
-              setSelectedTheme('ark-capi')
-              setPhase1TopRole('builder')
-              navigate('/reflect')
-            }}
-          >
-            → Reflect
-          </button>
-          <button
-            className="btn btn-ghost"
-            style={{ padding: '8px 10px', fontSize: 12 }}
-            onClick={() => {
-              const ph1 = {
-                selfPerception: {
-                  Q1: 4,
-                  Q2: 4,
-                  Q3: 4,
-                  Q10: 3,
-                  Q11: 3,
-                  Q12: 3,
-                  Q19: 2,
-                  Q20: 2,
-                  Q21: 2,
-                  Q28: 3,
-                  Q29: 3,
-                  Q30: 3,
-                  Q37: 2,
-                  Q38: 2,
-                  Q39: 2,
-                },
-              }
-              const ph2 = {
-                1: 'B',
-                2: 'B',
-                3: 'B',
-                4: 'A',
-                5: 'A',
-                6: 'B',
-                7: 'C',
-                8: 'A',
-                9: 'B',
-                10: 'C',
-                11: 'A',
-                12: 'B',
-                13: 'C',
-                14: 'A',
-                15: 'B',
-                16: 'C',
-                17: 'A',
-                18: 'B',
-                19: 'C',
-                20: 'A',
-              }
-              const ph3 = { explorer: 3, builder: 5, operator: 2, connector: 3, communicator: 2 }
-              const r = calculateScore(1, ph1, ph2, ph3)
-              const c = buildCertificateCopy(r)
-              setPhase1Answers(ph1)
-              setPhase2Answers(ph2)
-              setPhase3Answers(ph3)
-              setSelectedMission(1)
-              setSelectedTheme('ark-capi')
-              setScoringResult(r)
-              setCertCopy(c)
-
-              const row = {
-                theme: 'ark-capi',
-                mission_id: 1,
-                started_at: new Date().toISOString(),
-                completed_at: new Date().toISOString(),
-                phase1_answers: ph1,
-                phase2_answers: ph2,
-                phase3_answers: ph3,
-                scores: {
-                  phase1: r.phase1,
-                  phase2: r.phase2,
-                  phase3: r.phase3,
-                  final: r.final,
-                  reality_gap: r.realityGap,
-                  learning_gap: r.learningGap,
-                },
-                primary_role: r.primaryRole,
-                secondary_role: r.secondaryRole,
-                profile_type: r.profileType,
-              }
-
-              if (user) {
-                saveRun(row)
-              } else {
-                setPendingRunRow(row)
-              }
-
-              navigate('/certificate')
-            }}
-          >
-            → Cert
-          </button>
-          <button
-            className="btn btn-ghost"
-            style={{ padding: '8px 10px', fontSize: 12 }}
-            onClick={() => {
-              navigate('/history')
-            }}
-          >
-            → History
-          </button>
-          <button
-            className="btn btn-ghost"
-            style={{ padding: '8px 10px', fontSize: 12 }}
-            onClick={handleRestart}
-          >
-            Restart
-          </button>
-        </div>
-      </div>
+      )}
     </ErrorBoundary>
   )
 }

@@ -67,4 +67,13 @@ i18n
     returnNull: false,
   })
 
+// Keep <html lang> in step with the chosen language (WCAG 3.1.1)
+function syncHtmlLang(lng) {
+  if (typeof document !== 'undefined' && lng) {
+    document.documentElement.lang = lng.split('-')[0]
+  }
+}
+syncHtmlLang(i18n.resolvedLanguage || i18n.language)
+i18n.on('languageChanged', syncHtmlLang)
+
 export default i18n

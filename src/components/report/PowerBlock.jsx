@@ -369,9 +369,7 @@ export default function PowerBlock({
                       width: 48,
                       height: 5,
                       borderRadius: 9999,
-                      backgroundColor: isTop1
-                        ? 'rgba(255, 255, 255, 0.25)'
-                        : 'var(--border-light)',
+                      backgroundColor: isTop1 ? 'rgba(255, 255, 255, 0.25)' : 'var(--border-light)',
                       overflow: 'hidden',
                     }}
                   >
@@ -425,7 +423,7 @@ export default function PowerBlock({
                 ? 'Combination Portrait'
                 : 'Chân dung kết hợp'
               : isEn
-                ? 'Core Archetype Focus'
+                ? 'Core Traits in Technology & Robotics'
                 : 'Đặc trưng cốt lõi trong Công nghệ & Robotics'}
           </strong>
           {coreDescription}

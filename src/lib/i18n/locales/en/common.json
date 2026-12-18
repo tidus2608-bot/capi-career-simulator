@@ -40,7 +40,9 @@
     "role_description": "Role Description",
     "role_characteristics": "Key Characteristics",
     "question_progress": "QUESTION {{num}} / {{total}}",
-    "percent_completed": "{{percent}}% Completed"
+    "percent_completed": "{{percent}}% Completed",
+    "next_btn": "Next",
+    "understood": "Got it"
   },
   "save_status": {
     "saving": "⏳ Saving your result...",
@@ -172,6 +174,24 @@
     "art_music_title": "Visuals & Audio",
     "art_music_desc": "Campaign Artworks & S4V Chiptune Sound Engine",
     "tech_stack_desc": "Built with React, Vite, Supabase, and Cloudflare Pages",
-    "footer_copy": "© 2026 STEAM for Vietnam (S4V). All rights reserved."
+    "footer_copy": "© 2026 STEAM for Vietnam (S4V). All rights reserved.",
+    "team_desc_1": "The team that shapes the vision, keeps the course and connects every piece of the MVP.",
+    "team_desc_2": "The experts who keep it real, bringing accurate career insight into the test.",
+    "team_desc_3": "The brains behind the system: question design, scoring and competency paths.",
+    "team_desc_4": "Designing the gameplay mechanics, interactions and an engaging simulation experience.",
+    "team_desc_5": "Bringing the Robotics world to life through every dialogue and dramatic situation.",
+    "team_desc_6": "Caring for every visual detail, the typography and the user interface experience.",
+    "team_desc_7": "Building all the logic, the smooth performance and the technical foundation of the game.",
+    "team_desc_8": "Ensuring quality, balancing the gameplay and polishing every player experience.",
+    "team_desc_9": "Supporting, coordinating and keeping the whole project on schedule."
+  },
+  "roles": {
+    "best_environment_default": "A dynamic work environment that sparks creativity."
+  },
+  "not_found": {
+    "code": "404",
+    "title": "This page does not exist",
+    "body": "The link may be wrong or the page has moved.",
+    "btn_home": "Back to Home"
   }
 }
