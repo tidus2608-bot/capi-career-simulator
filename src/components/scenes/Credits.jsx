@@ -9,7 +9,7 @@ const CREDITS_TEAMS = [
   {
     id: 1,
     team: 'PRODUCT & LOGIC TEAM',
-    desc: 'Đội ngũ định hình tầm nhìn, giữ vững bánh lái và kết nối mọi mảnh ghép của MVP.',
+    descKey: 'credits.team_desc_1',
     roles: [
       {
         roleName: 'Product Lead',
@@ -28,7 +28,7 @@ const CREDITS_TEAMS = [
   {
     id: 2,
     team: 'DOMAIN ADVISORS',
-    desc: 'Những bộ óc bảo chứng cho tính thực tế, đưa insight ngành nghề chuẩn xác vào bài test.',
+    descKey: 'credits.team_desc_2',
     roles: [
       {
         roleName: 'Subject Matter Experts',
@@ -42,7 +42,7 @@ const CREDITS_TEAMS = [
   {
     id: 3,
     team: 'ASSESSMENT DESIGN TEAM',
-    desc: 'Bộ não phía sau hệ thống: Thiết kế câu hỏi, chấm điểm và định hình lộ trình năng lực.',
+    descKey: 'credits.team_desc_3',
     roles: [
       {
         roleName: 'Assessment Designers',
@@ -53,7 +53,7 @@ const CREDITS_TEAMS = [
   {
     id: 4,
     team: 'GAME EXPERIENCE TEAM',
-    desc: 'Thiết kế cơ chế gameplay, tương tác và trải nghiệm tương tác mô phỏng lôi cuốn.',
+    descKey: 'credits.team_desc_4',
     roles: [
       {
         roleName: 'Game Designers',
@@ -64,7 +64,7 @@ const CREDITS_TEAMS = [
   {
     id: 5,
     team: 'STORY & WORLDBUILDING TEAM',
-    desc: 'Thổi hồn vào thế giới Robotics qua từng đoạn đối thoại và tình huống kịch tính.',
+    descKey: 'credits.team_desc_5',
     roles: [
       {
         roleName: 'Narrative Designers',
@@ -75,7 +75,7 @@ const CREDITS_TEAMS = [
   {
     id: 6,
     team: 'EXPERIENCE DESIGN TEAM',
-    desc: 'Chăm chút từng đường nét visual, typography và trải nghiệm giao diện người dùng.',
+    descKey: 'credits.team_desc_6',
     roles: [
       {
         roleName: 'UX/UI Designers',
@@ -86,7 +86,7 @@ const CREDITS_TEAMS = [
   {
     id: 7,
     team: 'GAME ENGINEERING TEAM',
-    desc: 'Hiện thực hóa toàn bộ logic, hiệu năng mượt mà và nền tảng công nghệ của trò chơi.',
+    descKey: 'credits.team_desc_7',
     roles: [
       {
         roleName: 'Game Developers',
@@ -103,7 +103,7 @@ const CREDITS_TEAMS = [
   {
     id: 8,
     team: 'PLAYTEST & QUALITY TEAM',
-    desc: 'Bảo đảm chất lượng, cân bằng gameplay và tối ưu từng trải nghiệm người chơi.',
+    descKey: 'credits.team_desc_8',
     roles: [
       {
         roleName: 'QA / Playtest Leads',
@@ -114,7 +114,7 @@ const CREDITS_TEAMS = [
   {
     id: 9,
     team: 'PROJECT CREW',
-    desc: 'Đồng hành, hỗ trợ điều phối và bảo đảm tiến độ toàn dự án.',
+    descKey: 'credits.team_desc_9',
     roles: [
       {
         roleName: 'Project Supporter',
@@ -253,7 +253,7 @@ export default function CreditsScene() {
                   margin: '8px 0 20px 0',
                 }}
               >
-                {dept.desc}
+                {t(dept.descKey)}
               </p>
 
               {/* Roles & Members List */}

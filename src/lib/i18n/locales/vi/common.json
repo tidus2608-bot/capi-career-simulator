@@ -40,7 +40,9 @@
     "role_description": "Mô tả vai trò",
     "role_characteristics": "Đặc điểm nổi bật",
     "question_progress": "CÂU HỎI {{num}} / {{total}}",
-    "percent_completed": "{{percent}}% Hoàn thành"
+    "percent_completed": "{{percent}}% Hoàn thành",
+    "next_btn": "Tiếp theo",
+    "understood": "Đã hiểu"
   },
   "save_status": {
     "saving": "⏳ Đang lưu kết quả vào tài khoản...",
@@ -172,6 +174,24 @@
     "art_music_title": "Hình ảnh & Âm nhạc",
     "art_music_desc": "Bộ hình minh họa Chiến dịch & Âm thanh Chiptune S4V",
     "tech_stack_desc": "Được xây dựng với React, Vite, Supabase và Cloudflare Pages",
-    "footer_copy": "© 2026 STEAM for Vietnam (S4V). Tất cả các quyền được bảo lưu."
+    "footer_copy": "© 2026 STEAM for Vietnam (S4V). Tất cả các quyền được bảo lưu.",
+    "team_desc_1": "Đội ngũ định hình tầm nhìn, giữ vững bánh lái và kết nối mọi mảnh ghép của MVP.",
+    "team_desc_2": "Những bộ óc bảo chứng cho tính thực tế, đưa insight ngành nghề chuẩn xác vào bài test.",
+    "team_desc_3": "Bộ não phía sau hệ thống: Thiết kế câu hỏi, chấm điểm và định hình lộ trình năng lực.",
+    "team_desc_4": "Thiết kế cơ chế gameplay, tương tác và trải nghiệm tương tác mô phỏng lôi cuốn.",
+    "team_desc_5": "Thổi hồn vào thế giới Robotics qua từng đoạn đối thoại và tình huống kịch tính.",
+    "team_desc_6": "Chăm chút từng đường nét visual, typography và trải nghiệm giao diện người dùng.",
+    "team_desc_7": "Hiện thực hóa toàn bộ logic, hiệu năng mượt mà và nền tảng công nghệ của trò chơi.",
+    "team_desc_8": "Bảo đảm chất lượng, cân bằng gameplay và tối ưu từng trải nghiệm người chơi.",
+    "team_desc_9": "Đồng hành, hỗ trợ điều phối và bảo đảm tiến độ toàn dự án."
+  },
+  "roles": {
+    "best_environment_default": "Môi trường làm việc năng động, kích thích sáng tạo."
+  },
+  "not_found": {
+    "code": "404",
+    "title": "Trang này không tồn tại",
+    "body": "Đường dẫn có thể bị sai hoặc trang đã được chuyển đi.",
+    "btn_home": "Về trang chủ"
   }
 }

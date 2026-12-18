@@ -319,9 +319,11 @@ export function WizardProvider({ children }) {
     }
   }
 
-  // Auto-save pending runs once authenticated
+  // Auto-save pending runs once authenticated.
+  // Only from 'idle' or 'skipped': after an 'error' the user retries by hand
+  // (retrySave), otherwise a persistent failure would retry in a tight loop.
   useEffect(() => {
-    if (user && pendingRunRow && saveStatus !== 'saving') {
+    if (user && pendingRunRow && (saveStatus === 'idle' || saveStatus === 'skipped')) {
       saveRun(pendingRunRow)
     }
   }, [user, pendingRunRow, saveStatus, saveRun])

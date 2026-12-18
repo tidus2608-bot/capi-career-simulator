@@ -7,6 +7,8 @@ import './styles.css'
 import { WizardProvider } from './contexts/WizardContext.jsx'
 import AppLayout from './App.jsx'
 import IntroScene from './components/scenes/Intro.jsx'
+import NotFoundScene from './components/scenes/NotFound.jsx'
+import RouteError from './components/RouteError.jsx'
 
 // Route-level code-splitting for non-landing scenes
 const ScanningScene = lazy(() => import('./components/scenes/Scanning.jsx'))
@@ -31,6 +33,7 @@ const router = createBrowserRouter([
         <AppLayout />
       </WizardProvider>
     ),
+    errorElement: <RouteError />,
     children: [
       { path: '/', element: <IntroScene /> },
       { path: 'credits', element: <CreditsScene /> },
@@ -53,6 +56,7 @@ const router = createBrowserRouter([
       { path: 'history', element: <HistoryScene /> },
       { path: 'history/compare', element: <CompareResultsScene /> },
       { path: 'compare', element: <CompareResultsScene /> },
+      { path: '*', element: <NotFoundScene /> },
     ],
   },
 ])
