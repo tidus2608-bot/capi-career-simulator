@@ -5,7 +5,7 @@ A React + Vite career-discovery game for Vietnamese students. Three-phase flow (
 - **Frontend**: React 19 + Vite 8, vanilla JS/JSX with TypeScript supported via `allowJs`. Mascot, particles, radar charts, ambient WebAudio.
 - **Auth + storage**: Supabase (Google OAuth, RLS-scoped `runs` table per user).
 - **Admin API**: Cloudflare Pages Functions under `/api/*` read Supabase via service-role key (no D1).
-  The admin page (`public/admin.html`) was removed in commit `752d577`, so these endpoints currently have no UI.
+  The admin dashboard is `admin.html` (served at `/admin.html`), a second Vite entry built from `src/admin/`.
 - **Deploy**: Cloudflare Pages from `main` via GitHub Actions.
 
 ## Setup
@@ -45,7 +45,7 @@ Add the following Redirect URLs for local development and preview deployments:
 - `http://localhost:5173/**`
 - `https://**.capi-career-simulator.pages.dev/**` (preview wildcard)
 
-The same Supabase login flow creates player sessions. When an admin logs in, the frontend sends the token to the server. After validation, the server checks the email against `public.admins` and issues an admin session cookie. `ALLOWED_EMAIL` and `ALLOWED_DOMAIN` are bootstrap-only: they grant access only while `public.admins` is empty. After any admin row exists, database membership is authoritative and deleting a row invalidates existing admin cookies on the next request.
+The same Supabase login flow creates player sessions. When an admin signs in on `/admin.html`, the admin page sends the Supabase access token to `POST /api/auth/session`. After validation, the server checks the email against `public.admins` and issues an admin session cookie. `ALLOWED_EMAIL` and `ALLOWED_DOMAIN` are bootstrap-only: they grant access only while `public.admins` is empty. After any admin row exists, database membership is authoritative and deleting a row invalidates existing admin cookies on the next request.
 
 ## Develop
 
@@ -106,6 +106,11 @@ src/
     report/            # Report breakdown & certificate sub-components
   data/
     assessment_matrix.json # Source of truth for question/mission/role data
+  admin/               # Admin dashboard (entry: admin.html)
+    main.js            # Entry: wires Supabase into the dashboard
+    session.js         # Google sign-in -> /api/auth/session cookie bridge
+    dashboard.js       # Runs, feedback and admin-account views
+    admin.css          # Admin styles
 
 functions/             # Cloudflare Pages Functions (admin only)
   _auth.ts             # HMAC-signed session cookies + admin allowlist
