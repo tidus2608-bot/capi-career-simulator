@@ -93,7 +93,7 @@ export default function ReportSummary() {
       />
 
       {/* MAIN 2-COLUMN ROW (RESPONSIVE FLEXBOX) */}
-      <main className="report-summary-main">
+      <div className="report-summary-main">
         {/* LEFT COLUMN: Summary Cards & Mascot */}
         <div className="report-summary-left">
           {/* Top Mascot + Speech Bubble */}
@@ -596,7 +596,7 @@ export default function ReportSummary() {
             </Button>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

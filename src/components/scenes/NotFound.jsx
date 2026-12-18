@@ -9,7 +9,7 @@ import Button from '../Button.jsx'
 export default function NotFound() {
   const { t } = useTranslation()
   return (
-    <main className="error-boundary-shell">
+    <div className="error-boundary-shell">
       <div className="error-boundary-card">
         <div className="mono error-boundary-fault">{t('not_found.code')}</div>
         <h1 className="error-boundary-title">{t('not_found.title')}</h1>
@@ -27,6 +27,6 @@ export default function NotFound() {
           </Button>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

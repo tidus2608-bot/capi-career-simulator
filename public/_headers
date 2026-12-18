@@ -21,13 +21,18 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/og-image.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Security headers for every route.
-# CSP ships as Report-Only first: violations appear in the browser console
-# without blocking anything. Switch the header name to Content-Security-Policy
-# once production shows no violations (e.g. a custom Supabase domain).
+# CSP is enforced. If a new outside service is added (a custom Supabase
+# domain, another font or icon host), add its host here or the browser will
+# block it. Iconify loads icons from api.iconify.design with api2 as its
+# fallback. The cloudflareinsights hosts cover Cloudflare Web Analytics, which
+# Pages injects when it is switched on.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.iconify.design https://api2.iconify.design https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests

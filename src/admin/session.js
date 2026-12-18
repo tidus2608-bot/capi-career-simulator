@@ -72,6 +72,7 @@ export async function signOutAdmin({ supabase, fetchImpl = fetch }) {
     await supabase.auth.signOut()
   } finally {
     await fetchImpl(`/api/auth/logout?returnTo=${encodeURIComponent(ADMIN_PATH)}`, {
+      method: 'POST',
       credentials: 'same-origin',
       redirect: 'manual',
     })

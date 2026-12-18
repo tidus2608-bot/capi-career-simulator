@@ -111,7 +111,7 @@ describe('signOutAdmin', () => {
     expect(supabase.auth.signOut).toHaveBeenCalled()
     expect(fetchImpl).toHaveBeenCalledWith(
       '/api/auth/logout?returnTo=%2Fadmin.html',
-      expect.objectContaining({ redirect: 'manual' }),
+      expect.objectContaining({ method: 'POST', redirect: 'manual' }),
     )
   })
 })
