@@ -5450,3 +5450,46 @@ button:focus-visible {
   animation: capi-float 3s ease-in-out infinite;
   will-change: transform;
 }
+
+/* ── Hero art on tall or narrow windows ──
+   The hero art is 1586x992 (about 1.6:1). With `background-size: cover`, a
+   window much taller than that shape enlarges the art to the section height
+   and crops its left side, which pushes Capi behind the headline (e.g.
+   800x990, portrait tablets, phones). On those windows draw the art along the
+   bottom of the hero at 130% of the width, anchored right so Capi and the
+   desk stay in view, and keep the text above it. The query matches only the
+   window shapes where the cover layout puts Capi under the text; wide
+   windows (1440x900, 1440x780, 1024x780, 1920x640, 1280x1024 …) keep the
+   cover layout unchanged. */
+@media (max-aspect-ratio: 1/1),
+  (max-width: 980px) and (max-aspect-ratio: 5/4),
+  (max-width: 840px) {
+  .intro-hero-section {
+    align-items: flex-start;
+    background-image: none;
+    /* Reserve the lower 60% of the art (Capi and the desk) so text never sits
+       on it; the text may overlap only the faded top of the art.
+       Art height = 130% x width x 992 / 1586. */
+    padding-bottom: calc(100% * 1.3 * 992 / 1586 * 0.6);
+  }
+
+  .intro-hero-section::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    aspect-ratio: 1586 / 1290;
+    background: url('/illos/bg-hero-dark.webp') right bottom / 130% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+    pointer-events: none;
+  }
+
+  /* The phone overlay darkened the art under the text; the text no longer
+     sits on the art here, so the overlay would only hide Capi. */
+  .intro-hero-section::before {
+    display: none;
+  }
+}

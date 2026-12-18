@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Capi Admin Portal</title>
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <div class="logo">⚡ Capi <span>Admin</span></div>
+        <div class="nav-tabs hidden" id="nav-tabs" role="tablist">
+          <button type="button" class="nav-tab active" id="tab-btn-runs" role="tab">
+            📊 Lượt chơi (Runs)
+          </button>
+          <button type="button" class="nav-tab" id="tab-btn-feedback" role="tab">
+            💬 Khảo sát (Feedback)
+          </button>
+        </div>
+      </div>
+      <div id="logged-bar" class="logged-bar hidden">
+        <span id="user-email" class="user-email"></span>
+        <button type="button" class="export" id="btn-export-runs">⬇ Export CSV</button>
+        <button type="button" class="export hidden" id="btn-export-feedback">
+          ⬇ Export Feedback CSV
+        </button>
+        <button type="button" class="danger" id="btn-logout">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Shown while the session is being checked -->
+      <div class="gate" id="checking-screen">
+        <div class="loader">Đang kiểm tra đăng nhập</div>
+      </div>
+
+      <!-- Shown when not signed in, or signed in without admin rights -->
+      <div class="gate hidden" id="gate-screen">
+        <h2>🔒 Admin access required</h2>
+        <p class="gate-note" id="gate-note">Sign in with your authorised Google account.</p>
+        <div class="gate-actions">
+          <button type="button" class="google-signin-btn" id="btn-signin">
+            <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"
+                fill="#4285F4"
+              />
+              <path
+                d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                fill="#34A853"
+              />
+              <path
+                d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                fill="#FBBC05"
+              />
+              <path
+                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                fill="#EA4335"
+              />
+            </svg>
+            Sign in with Google
+          </button>
+          <button type="button" class="danger hidden" id="btn-gate-signout">
+            Use another account
+          </button>
+        </div>
+        <p class="gate-note"><a href="/">← Back to Capi</a></p>
+      </div>
+
+      <!-- Runs dashboard -->
+      <div class="hidden" id="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Tổng lượt hoàn thành</div>
+            <div class="stat-value" id="s-total">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Số role chính khác nhau</div>
+            <div class="stat-value" id="s-distinct">—</div>
+            <div class="stat-sub">trên 5 role</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Role phổ biến nhất</div>
+            <div class="stat-value stat-value--sm" id="s-top-role">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Mission phổ biến nhất</div>
+            <div class="stat-value stat-value--sm" id="s-top-mission">—</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Phân bổ Primary Role</h3>
+            <div class="bar-list" id="role-bars"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Phân bổ Mission</h3>
+            <div class="bar-list" id="mission-bars"></div>
+          </div>
+          <div class="chart-card">
+            <h3>Profile Type</h3>
+            <div class="bar-list" id="profile-bars"></div>
+          </div>
+        </div>
+
+        <div class="admin-management">
+          <h3>Admin accounts</h3>
+          <form class="admin-form" id="admin-add-form">
+            <input
+              id="admin-email-input"
+              type="email"
+              autocomplete="email"
+              placeholder="new-admin@example.com"
+              aria-label="New admin email"
+              required
+            />
+            <button type="submit" id="admin-add-button">Add admin</button>
+            <button type="button" id="btn-refresh-admins">Refresh admins</button>
+          </form>
+          <div class="loader hidden" id="admins-loader">Đang tải admin</div>
+          <div class="admin-list" id="admins-list"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Kết quả chi tiết (Supabase)</h3>
+            <div class="filters">
+              <select id="filter-role" aria-label="Lọc theo role">
+                <option value="">Tất cả roles</option>
+              </select>
+              <select id="filter-mission" aria-label="Lọc theo mission">
+                <option value="">Tất cả missions</option>
+              </select>
+              <button type="button" id="btn-refresh-runs">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Thời gian</th>
+                  <th>User</th>
+                  <th>Primary</th>
+                  <th>Secondary</th>
+                  <th>Profile</th>
+                  <th>Mission</th>
+                  <th>Top Final</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button type="button" id="btn-prev">← Trước</button>
+            <span class="page-info" id="page-info"></span>
+            <button type="button" id="btn-next">Tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback dashboard -->
+      <div class="hidden" id="feedback-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Tổng lượt phản hồi</div>
+            <div class="stat-value" id="fb-s-total">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Trải nghiệm chung TB (Q1)</div>
+            <div class="stat-value" id="fb-s-q1">—</div>
+            <div class="stat-sub">Thang điểm 1–5</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Độ chính xác kết quả TB (Q11)</div>
+            <div class="stat-value" id="fb-s-q11">—</div>
+            <div class="stat-sub">Thang điểm 1–5</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Số lượt báo lỗi (Q13)</div>
+            <div class="stat-value stat-value--pink" id="fb-s-bugs">—</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Danh sách phản hồi (Feedback Responses)</h3>
+            <div class="filters">
+              <button type="button" id="btn-refresh-feedback">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Thời gian</th>
+                  <th>Run ID</th>
+                  <th>Hài lòng (Q1)</th>
+                  <th>Thích nhất (Q9)</th>
+                  <th>Độ chính xác (Q11)</th>
+                  <th>Góp ý / Khó hiểu (Q10)</th>
+                  <th>Báo lỗi (Q13)</th>
+                  <th>Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="feedback-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button type="button" id="btn-fb-prev">← Trước</button>
+            <span class="page-info" id="fb-page-info"></span>
+            <button type="button" id="btn-fb-next">Tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="details-modal"
+        class="modal-backdrop hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="details-modal-title"
+      >
+        <div class="modal-card">
+          <div class="modal-head">
+            <h3 id="details-modal-title">Chi tiết phản hồi đầy đủ</h3>
+            <button type="button" class="small-btn" id="btn-close-details" aria-label="Đóng">
+              ✕
+            </button>
+          </div>
+          <div id="details-modal-content" class="modal-body"></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/admin/main.js"></script>
+  </body>
+</html>
