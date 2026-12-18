@@ -559,7 +559,18 @@ export function startAdminPage({ supabase, fetchImpl = fetch, doc = document }) 
     }
   }
 
-  function download(href, message) {
+  // A plain link download cannot see a 401, so the browser would save the
+  // error body as a file. Check the session first and send an expired admin
+  // back to the gate, the same way the other admin requests do.
+  async function download(href, message) {
+    try {
+      const res = await fetchImpl('/api/auth/status', { credentials: 'same-origin' })
+      const status = await res.json().catch(() => ({}))
+      if (!res.ok || !status.authenticated) throw new UnauthorizedError('Unauthorized')
+    } catch (err) {
+      handleError('Export failed', err)
+      return
+    }
     const a = el('a', { href, download: '' })
     doc.body.appendChild(a)
     a.click()

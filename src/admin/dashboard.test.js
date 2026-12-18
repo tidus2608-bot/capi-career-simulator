@@ -138,4 +138,56 @@ describe('startAdminPage', () => {
     expect(statusCalls).toBe(1)
     expect(document.getElementById('gate-note')).toHaveTextContent('session has ended')
   })
+
+  it('checks the session before a CSV export and returns to the gate if it ended', async () => {
+    let statusCalls = 0
+    const fetchImpl = routeFetch({
+      '/api/auth/status': () => {
+        statusCalls += 1
+        return statusCalls === 1
+          ? jsonResponse({ authenticated: true, role: 'admin', email: 'a@example.com' })
+          : jsonResponse({ authenticated: false, role: null, email: null })
+      },
+      '/api/results': jsonResponse(resultsPayload),
+      '/api/admins': jsonResponse({ ok: true, admins: [] }),
+    })
+    const clicks = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    await startAdminPage({ supabase, fetchImpl })
+    await vi.waitFor(() => {
+      expect(document.getElementById('dashboard')).not.toHaveClass('hidden')
+    })
+
+    document.getElementById('btn-export-runs').click()
+    await vi.waitFor(() => {
+      expect(document.getElementById('gate-screen')).not.toHaveClass('hidden')
+    })
+    expect(clicks).not.toHaveBeenCalled()
+    expect(document.getElementById('gate-note')).toHaveTextContent('session has ended')
+    clicks.mockRestore()
+  })
+
+  it('starts the CSV export when the session is still valid', async () => {
+    const fetchImpl = routeFetch({
+      '/api/auth/status': jsonResponse({
+        authenticated: true,
+        role: 'admin',
+        email: 'a@example.com',
+      }),
+      '/api/results': jsonResponse(resultsPayload),
+      '/api/admins': jsonResponse({ ok: true, admins: [] }),
+    })
+    const hrefs = []
+    const clicks = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function () {
+      hrefs.push(this.getAttribute('href'))
+    })
+    await startAdminPage({ supabase, fetchImpl })
+    await vi.waitFor(() => {
+      expect(document.getElementById('dashboard')).not.toHaveClass('hidden')
+    })
+
+    document.getElementById('btn-export-runs').click()
+    await vi.waitFor(() => expect(hrefs).toEqual(['/api/export']))
+    expect(document.getElementById('gate-screen')).toHaveClass('hidden')
+    clicks.mockRestore()
+  })
 })
