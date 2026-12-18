@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createSession, isAllowed, verifySession } from './_auth.js'
-import { onRequestGet as logout } from './api/auth/logout.js'
+import { onRequestGet as logoutGet, onRequestPost as logout } from './api/auth/logout.js'
 import { onRequestPost as createAdminSession } from './api/auth/session.js'
 import { onRequestGet as status } from './api/auth/status.js'
 
@@ -374,7 +374,7 @@ describe('admin session bridge routes', () => {
 
   it('redirects logout through the main app and clears the session cookie consistently', async () => {
     const response = await logout({
-      request: new Request('https://site.test/api/auth/logout'),
+      request: new Request('https://site.test/api/auth/logout', { method: 'POST' }),
     })
     const setCookie = response.headers.get('Set-Cookie') ?? ''
 
@@ -390,14 +390,44 @@ describe('admin session bridge routes', () => {
 
   it('uses a safe relative logout return target and rejects external redirects', async () => {
     const homeResponse = await logout({
-      request: new Request('https://site.test/api/auth/logout?returnTo=%2F'),
+      request: new Request('https://site.test/api/auth/logout?returnTo=%2F', { method: 'POST' }),
     })
     const unsafeResponse = await logout({
-      request: new Request('https://site.test/api/auth/logout?returnTo=%2F%2Fevil.example'),
+      request: new Request('https://site.test/api/auth/logout?returnTo=%2F%2Fevil.example', {
+        method: 'POST',
+      }),
     })
 
     expect(homeResponse.headers.get('Location')).toBe('/?logout=1&returnTo=%2F')
     expect(unsafeResponse.headers.get('Location')).toBe('/?logout=1&returnTo=%2Fadmin.html')
+  })
+
+  it('refuses GET logout so a link or image cannot sign an admin out', async () => {
+    const response = await logoutGet()
+    expect(response.status).toBe(405)
+    expect(response.headers.get('Allow')).toBe('POST')
+    expect(response.headers.get('Set-Cookie')).toBeNull()
+  })
+
+  it('refuses a logout POST sent from another site', async () => {
+    const response = await logout({
+      request: new Request('https://site.test/api/auth/logout', {
+        method: 'POST',
+        headers: { Origin: 'https://evil.test' },
+      }),
+    })
+    expect(response.status).toBe(403)
+    expect(response.headers.get('Set-Cookie')).toBeNull()
+  })
+
+  it('accepts a logout POST from the same site', async () => {
+    const response = await logout({
+      request: new Request('https://site.test/api/auth/logout', {
+        method: 'POST',
+        headers: { Origin: 'https://site.test' },
+      }),
+    })
+    expect(response.status).toBe(302)
   })
 
   it('uses the env allowlist only while the admins table is empty during session creation', async () => {

@@ -126,7 +126,7 @@ functions/             # Cloudflare Pages Functions (admin only)
     auth/
       session.ts       # POST /api/auth/session (validate token + set session cookie)
       status.ts        # GET /api/auth/status   (check session status)
-      logout.ts        # GET /api/auth/logout   (clear cookie)
+      logout.ts        # POST /api/auth/logout  (clear cookie)
 
 supabase/
   migrations/

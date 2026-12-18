@@ -4,7 +4,8 @@ export default function Transition({ k, children }) {
       className="scene-transition-wrapper"
       style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}
     >
-      <div
+      <main
+        id="main-content"
         key={k}
         className="fade-in scene-transition-content"
         style={{
@@ -16,7 +17,7 @@ export default function Transition({ k, children }) {
         }}
       >
         {children}
-      </div>
+      </main>
       <div key={`${k}-flash`} className="scene-flash no-print" aria-hidden="true">
         <div className="capi-sprite-clip">
           <img

@@ -460,6 +460,7 @@ function FeedbackModalContent({ onClose, runId }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <textarea
                     rows={6}
+                    maxLength={5000}
                     value={currentAnswer || ''}
                     onChange={handleTextChange}
                     placeholder={t(currentQ.placeholderKey)}
