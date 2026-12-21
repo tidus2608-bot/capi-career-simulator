@@ -31,7 +31,7 @@ export default function RoleRevealScene() {
           padding: 'clamp(80px, 10vh, 96px) 16px 24px',
           boxSizing: 'border-box',
           overflow: 'hidden',
-          background: '#f4f3f6',
+          background: 'var(--surface-subtle)',
         }}
       >
         {/* Extracted ambient background decoration SVG */}
@@ -54,13 +54,15 @@ export default function RoleRevealScene() {
           style={{
             position: 'relative',
             zIndex: 2,
-            background: '#e6e5ea',
+            background: 'var(--surface-light)',
+            border: '1.5px solid var(--border-light)',
             borderRadius: 24,
             padding: '40px 36px 32px',
             maxWidth: 440,
             width: '100%',
             textAlign: 'center',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.04)',
+            boxShadow:
+              '0 16px 36px -6px rgba(132, 52, 151, 0.08), 0 4px 16px -2px rgba(0, 0, 0, 0.03)',
             boxSizing: 'border-box',
             display: 'flex',
             flexDirection: 'column',
@@ -71,7 +73,7 @@ export default function RoleRevealScene() {
           {/* Header */}
           <div
             style={{
-              color: '#77767f',
+              color: 'var(--ink-secondary)',
               fontSize: 16,
               fontWeight: 500,
               fontFamily: 'var(--font-body)',
@@ -102,7 +104,7 @@ export default function RoleRevealScene() {
                 fontSize: 'clamp(32px, 5vw, 40px)',
                 fontWeight: 600,
                 margin: 0,
-                color: '#1c1c24',
+                color: 'var(--ink-dark)',
               }}
             >
               {t(`roles.${r.key}.name`)}
@@ -111,7 +113,7 @@ export default function RoleRevealScene() {
               style={{
                 fontSize: 17,
                 fontWeight: 600,
-                color: '#23232c',
+                color: 'var(--ink-dark)',
               }}
             >
               {t(`roles.${r.key}.tagline`)}
@@ -132,12 +134,12 @@ export default function RoleRevealScene() {
               style={{
                 fontSize: 13.5,
                 lineHeight: 1.5,
-                color: '#2d2d37',
+                color: 'var(--ink-secondary)',
                 fontWeight: 500,
               }}
             >
               {t('reveal.capi_dialogue_prefix')}
-              <strong style={{ color: '#1c1c24' }}>{t(`roles.${r.key}.name`)}</strong>
+              <strong style={{ color: 'var(--ink-dark)' }}>{t(`roles.${r.key}.name`)}</strong>
               {t('reveal.capi_dialogue_suffix')}
             </div>
           </div>
@@ -146,7 +148,7 @@ export default function RoleRevealScene() {
           <p
             style={{
               fontSize: 11.5,
-              color: '#8c8b94',
+              color: 'var(--ink-muted)',
               lineHeight: 1.4,
               textAlign: 'left',
               margin: 0,

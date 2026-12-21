@@ -48,11 +48,12 @@
   --color-step-num: #c084fc;
 
   /* Role System Tokens */
-  --role-explorer: #3b82f6;
-  --role-builder: #f97316;
-  --role-operator: #06b6d4;
-  --role-connector: #a855f7;
-  --role-communicator: #ec4899;
+  /* Same role palette as CAPI_ROLES in src/data.js (results, history, admin). */
+  --role-explorer: #7c3aed;
+  --role-builder: #0284c7;
+  --role-operator: #d97706;
+  --role-connector: #16a34a;
+  --role-communicator: #e11d48;
 
   /* Light Theme Surface, Border & Text Tokens */
   --surface-light: #ffffff;
@@ -3283,13 +3284,7 @@ button:focus-visible {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   position: relative;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--font-body);
 }
 
 .report-summary-main {

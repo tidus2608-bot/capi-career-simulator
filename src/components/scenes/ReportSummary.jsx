@@ -353,7 +353,7 @@ export default function ReportSummary() {
               padding: '4px 16px',
               fontSize: 'var(--text-2xs)',
               fontWeight: 700,
-              fontFamily: 'monospace',
+              fontFamily: 'var(--font-mono)',
               letterSpacing: '0.5px',
               marginBottom: '8px',
               display: 'inline-flex',

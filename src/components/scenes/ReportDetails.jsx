@@ -101,12 +101,12 @@ export default function ReportDetails() {
   const primaryRoleMeta = CAPI_ROLES[primaryRoleKey] || {
     nameVn: 'Nhà Khám Phá',
     name: 'Explorer',
-    color: '#7c5cff',
+    color: '#7C3AED',
   }
   const secondaryRoleMeta = CAPI_ROLES[secondaryRoleKey] || {
     nameVn: 'Nhà Kiến Tạo',
     name: 'Builder',
-    color: '#00e5ff',
+    color: '#0284C7',
   }
 
   // Fetch data from localized i18n catalogs

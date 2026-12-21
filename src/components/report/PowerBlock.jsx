@@ -323,7 +323,7 @@ export default function PowerBlock({
                       color: isTop1 ? 'rgba(255, 255, 255, 0.8)' : 'var(--ink-muted)',
                       fontWeight: 800,
                       fontSize: '12px',
-                      fontFamily: 'monospace',
+                      fontFamily: 'var(--font-mono)',
                     }}
                   >
                     {String(idx + 1).padStart(2, '0')}.
@@ -386,7 +386,7 @@ export default function PowerBlock({
                     style={{
                       fontWeight: 800,
                       fontSize: '13.5px',
-                      fontFamily: 'monospace',
+                      fontFamily: 'var(--font-mono)',
                       color: isTop1
                         ? '#FFFFFF'
                         : isTop2
