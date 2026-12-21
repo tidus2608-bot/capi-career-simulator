@@ -73,8 +73,8 @@ function ComparisonColumn({ run, index, isEn, t }) {
     return acts.slice(0, 3)
   }, [reportCatalog, primaryRoleKey])
 
-  const accentColor = index === 0 ? '#E11D48' : '#2563EB'
-  const accentBorder = index === 0 ? '#FECDD3' : '#BFDBFE'
+  const accentColor = index === 0 ? '#843497' : '#B45309'
+  const accentBorder = index === 0 ? '#E9D5FF' : '#FDE68A'
 
   return (
     <div
@@ -240,14 +240,14 @@ function ComparisonColumn({ run, index, isEn, t }) {
               width: 32,
               height: 32,
               borderRadius: '50%',
-              backgroundColor: '#EEF2FF',
+              backgroundColor: 'var(--color-primary-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}
           >
-            <Icon icon="lucide:sparkles" width={16} height={16} color="#6366F1" />
+            <Icon icon="lucide:sparkles" width={16} height={16} color="var(--color-primary)" />
           </div>
           <h4
             style={{
@@ -355,8 +355,8 @@ function ComparisonColumn({ run, index, isEn, t }) {
                   fontSize: 12.5,
                   fontWeight: 700,
                   fontFamily: 'var(--font-display)',
-                  backgroundColor: '#EFF6FF',
-                  color: '#2563EB',
+                  backgroundColor: 'var(--color-primary-subtle)',
+                  color: 'var(--color-primary)',
                   padding: '3px 10px',
                   borderRadius: 8,
                 }}

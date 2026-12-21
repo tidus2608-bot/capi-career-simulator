@@ -40,11 +40,11 @@ const MISSION_NAMES = {
 }
 
 const PROFILE_COLORS = {
-  Dominant: '#00d4ff',
-  Hybrid: '#bf5fff',
-  Hidden: '#ff5fa0',
-  Aligned: '#00ff88',
-  Emerging: '#ff8c00',
+  Dominant: '#843497',
+  Hybrid: '#2563EB',
+  Hidden: '#DB2777',
+  Aligned: '#16A34A',
+  Emerging: '#D97706',
 }
 
 const Q1_LABELS = {
@@ -260,15 +260,15 @@ export function startAdminPage({ supabase, fetchImpl = fetch, doc = document }) 
       'role-bars',
       data.roleDist || [],
       'key',
-      (k) => ROLE_META[k]?.color || '#7a82b8',
+      (k) => ROLE_META[k]?.color || '#94A3B8',
       roleLabel,
     )
-    renderBars('mission-bars', data.missionDist || [], 'mission_id', () => '#bf5fff', missionLabel)
+    renderBars('mission-bars', data.missionDist || [], 'mission_id', () => '#843497', missionLabel)
     renderBars(
       'profile-bars',
       data.profileDist || [],
       'profile_type',
-      (k) => PROFILE_COLORS[k] || '#7a82b8',
+      (k) => PROFILE_COLORS[k] || '#94A3B8',
       (k) => String(k),
     )
 

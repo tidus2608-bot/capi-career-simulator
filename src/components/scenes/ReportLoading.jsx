@@ -49,7 +49,7 @@ export default function ReportLoading() {
           textAlign: 'center',
           boxSizing: 'border-box',
           overflow: 'hidden',
-          background: '#f4f3f6',
+          background: 'var(--surface-subtle)',
         }}
       >
         {/* Extracted ambient background decoration SVG */}
@@ -123,7 +123,7 @@ export default function ReportLoading() {
           </h2>
           <p
             style={{
-              color: '#6b7280',
+              color: 'var(--ink-secondary)',
               marginTop: 16,
               maxWidth: 480,
               fontSize: '17px',
@@ -147,7 +147,7 @@ export default function ReportLoading() {
               <span>{t('report.scanning_behavior_data') || 'Đang quét dữ liệu hành vi...'}</span>
               <span>{progress}%</span>
             </div>
-            <div style={{ height: 8, background: '#e5e7eb', borderRadius: 4, overflow: 'hidden' }}>
+            <div style={{ height: 8, background: 'var(--border-light)', borderRadius: 4, overflow: 'hidden' }}>
               <div
                 style={{
                   height: '100%',
